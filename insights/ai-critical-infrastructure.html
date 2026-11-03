@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <link rel="icon" href="../assets/favicon.ico" />
+
+<link rel="apple-touch-icon" href="../assets/pangolin-logo-128.png" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Are We Deploying AI into Critical Infrastructure Faster Than We Can Secure It? | Pangolin Advisors</title>
+    <meta
+      name="description"
+      content="What evidence do boards have that AI controls will prevent unacceptable outcomes when interconnected systems influence consequential decisions?"
+    />
+    <meta property="og:title" content="Are We Deploying AI into Critical Infrastructure Faster Than We Can Secure It?" />
+    <meta
+      property="og:description"
+      content="Two announcements, just 24 hours apart, raise an uncomfortable question for business leaders."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.pangolinadvisors.com/insights/ai-critical-infrastructure.html" />
+    <meta name="theme-color" content="#0B1F3A" />
+    <style>
+      :root {
+        --navy: #0b1f3a;
+        --navy-2: #102b4d;
+        --ink: #162033;
+        --muted: #5d6a7e;
+        --silver: #c7cedb;
+        --pale: #f5f7fb;
+        --white: #ffffff;
+        --bronze: #a97c50;
+        --bronze-2: #c49868;
+        --line: rgba(11, 31, 58, 0.12);
+        --shadow: 0 24px 70px rgba(11, 31, 58, 0.18);
+        --radius: 22px;
+        --max: 1180px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family:
+          Inter,
+          Aptos,
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Roboto,
+          Arial,
+          sans-serif;
+        color: var(--ink);
+        background: var(--white);
+        line-height: 1.55;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .container {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 78px;
+        gap: 24px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        color: var(--navy);
+      }
+      .mark {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, var(--navy), var(--navy-2));
+        position: relative;
+        box-shadow: 0 10px 24px rgba(11, 31, 58, 0.25);
+      }
+      .mark:before {
+        content: '';
+        position: absolute;
+        inset: 9px 10px 8px 10px;
+        border: 2px solid var(--bronze-2);
+        border-radius: 50% 50% 45% 45%;
+        transform: rotate(-24deg);
+      }
+      .brand span {
+        font-size: 1.05rem;
+      }
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 26px;
+        padding: 0;
+        margin: 0;
+        align-items: center;
+      }
+      nav a {
+        color: #35445a;
+        font-size: 0.95rem;
+        font-weight: 600;
+      }
+      nav a:hover {
+        color: var(--bronze);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border-radius: 999px;
+        padding: 13px 20px;
+        font-weight: 800;
+        border: 1px solid transparent;
+        transition:
+          transform 0.18s ease,
+          box-shadow 0.18s ease,
+          background 0.18s ease;
+        cursor: pointer;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+      .btn-primary {
+        background: var(--bronze);
+        color: white;
+        box-shadow: 0 12px 30px rgba(169, 124, 80, 0.28);
+      }
+      .btn-primary:hover {
+        background: #946a42;
+      }
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.08);
+        color: white;
+        border-color: rgba(255, 255, 255, 0.22);
+      }
+      .btn-light {
+        background: white;
+        color: var(--navy);
+        border-color: var(--line);
+      }
+
+      .hero {
+        background:
+          radial-gradient(
+            circle at 72% 22%,
+            rgba(199, 206, 219, 0.24),
+            transparent 34%
+          ),
+          linear-gradient(135deg, #07182d 0%, var(--navy) 48%, #132d4d 100%);
+        color: white;
+        padding: 84px 0 72px;
+        overflow: hidden;
+        position: relative;
+      }
+      .hero:after {
+        content: '';
+        position: absolute;
+        width: 560px;
+        height: 560px;
+        right: -190px;
+        bottom: -260px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 54px;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: #dbe3ef;
+        font-size: 0.88rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-weight: 800;
+      }
+      .eyebrow:before {
+        content: '';
+        width: 34px;
+        height: 2px;
+        background: var(--bronze-2);
+        display: inline-block;
+      }
+      h1 {
+        font-size: clamp(2.7rem, 5vw, 5.25rem);
+        line-height: 0.98;
+        letter-spacing: -0.055em;
+        margin: 20px 0 22px;
+      }
+      .lead {
+        color: #dbe3ef;
+        font-size: clamp(1.12rem, 1.7vw, 1.34rem);
+        max-width: 690px;
+        margin: 0 0 30px;
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 34px;
+      }
+      .proof {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 34px;
+        color: #d6deea;
+        font-size: 0.94rem;
+      }
+      .proof span {
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.06);
+        padding: 8px 12px;
+        border-radius: 999px;
+      }
+      .hero-card {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 30px;
+        padding: 26px;
+        box-shadow: var(--shadow);
+      }
+      .hero-card img {
+        width: 100%;
+        display: block;
+        border-radius: 22px;
+        opacity: 0.96;
+      }
+      .hero-note {
+        margin-top: 18px;
+        color: #dbe3ef;
+        font-size: 0.96rem;
+      }
+
+      section {
+        padding: 86px 0;
+      }
+      .section-head {
+        max-width: 780px;
+        margin-bottom: 40px;
+      }
+      .kicker {
+        color: var(--bronze);
+        text-transform: uppercase;
+        letter-spacing: 0.13em;
+        font-size: 0.82rem;
+        font-weight: 900;
+        margin-bottom: 12px;
+      }
+      h2 {
+        font-size: clamp(2rem, 3.4vw, 3.2rem);
+        line-height: 1.04;
+        letter-spacing: -0.04em;
+        margin: 0 0 18px;
+        color: var(--navy);
+      }
+      .section-head p {
+        color: var(--muted);
+        font-size: 1.08rem;
+        margin: 0;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .card {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 28px;
+        box-shadow: 0 10px 35px rgba(11, 31, 58, 0.06);
+      }
+      .card h3 {
+        color: var(--navy);
+        font-size: 1.28rem;
+        margin: 0 0 10px;
+        letter-spacing: -0.02em;
+      }
+      .card p {
+        color: var(--muted);
+        margin: 0;
+      }
+      .icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 15px;
+        background: #f0e8df;
+        color: var(--bronze);
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        margin-bottom: 20px;
+      }
+      .soft {
+        background: var(--pale);
+      }
+      .dark-band {
+        background: var(--navy);
+        color: white;
+      }
+      .dark-band h2 {
+        color: white;
+      }
+      .dark-band .section-head p,
+      .dark-band .card p {
+        color: #dbe3ef;
+      }
+      .dark-band .card {
+        background: rgba(255, 255, 255, 0.07);
+        border-color: rgba(255, 255, 255, 0.14);
+        box-shadow: none;
+      }
+      .dark-band .card h3 {
+        color: white;
+      }
+
+      .service-list {
+        display: grid;
+        gap: 16px;
+      }
+      .service {
+        display: grid;
+        grid-template-columns: 190px 1fr auto;
+        gap: 22px;
+        align-items: start;
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: white;
+      }
+      .service strong {
+        color: var(--navy);
+        font-size: 1.08rem;
+      }
+      .service p {
+        margin: 0;
+        color: var(--muted);
+      }
+      .service .tag {
+        color: var(--bronze);
+        font-weight: 900;
+        white-space: nowrap;
+      }
+
+      .about-wrap {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 48px;
+        align-items: center;
+      }
+      .portrait {
+        min-height: 420px;
+        border-radius: 32px;
+        background:
+          linear-gradient(135deg, rgba(169, 124, 80, 0.18), transparent),
+          linear-gradient(135deg, #0b1f3a, #193a61);
+        position: relative;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+      .portrait:before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: rgba(255, 255, 255, 0.16);
+        font-size: 8rem;
+        font-weight: 900;
+        letter-spacing: -0.08em;
+      }
+      .founder-label {
+        font-size: 0.75rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--bronze);
+        font-weight: 800;
+        margin-bottom: 10px;
+        display: block;
+      }
+
+      .founder-name {
+        color: var(--navy);
+        font-size: 1.8rem;
+        font-weight: 800;
+        margin-bottom: 6px;
+        line-height: 1.1;
+      }
+
+      .founder-title {
+        color: var(--muted);
+        font-weight: 600;
+        margin-bottom: 24px;
+      }
+      .credentials {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 24px;
+      }
+      .credentials span {
+        background: var(--pale);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 8px 12px;
+        color: var(--navy);
+        font-weight: 800;
+        font-size: 0.9rem;
+      }
+
+      .cta {
+        background: linear-gradient(135deg, var(--navy), #16385f);
+        color: white;
+        border-radius: 36px;
+        padding: 54px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 24px;
+        align-items: center;
+        box-shadow: var(--shadow);
+      }
+      .cta h2 {
+        color: white;
+        margin-bottom: 12px;
+      }
+      .cta p {
+        color: #dbe3ef;
+        margin: 0;
+        max-width: 720px;
+      }
+      .portrait img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 24px;
+        box-shadow:
+          0 10px 30px rgba(0, 0, 0, 0.2),
+          0 30px 60px rgba(0, 0, 0, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+      footer {
+        padding: 40px 0;
+        background: #07182d;
+        color: #cbd5e1;
+      }
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .footer-inner small {
+        color: #9ba8ba;
+      }
+.logo {
+  height: 56px;
+  width: auto;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .logo {
+    height: 44px;
+  }
+}
+      @media (max-width: 900px) {
+        nav ul {
+          display: none;
+        }
+        .hero-grid,
+        .grid-3,
+        .grid-2,
+        .about-wrap,
+        .cta {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding-top: 64px;
+        }
+        .service {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        .service .tag {
+          white-space: normal;
+        }
+        .cta {
+          padding: 34px;
+        }
+      }
+    </style>
+  <link rel="canonical" href="https://www.pangolinadvisors.com/insights/ai-critical-infrastructure.html">
+<style>
+.article-wrap{max-width:850px;padding-top:48px;padding-bottom:64px}
+.article-wrap h1{font-size:clamp(2rem,4.5vw,3.25rem);line-height:1.16;margin:18px 0 26px;overflow-wrap:break-word}
+.article-copy{font-size:1.075rem;line-height:1.8}
+.article-copy h2{font-size:1.8rem;margin:42px 0 18px;line-height:1.3}
+.article-copy h3{font-size:1.3rem;margin-top:32px}
+.article-copy a,.back-link{color:var(--navy);text-decoration:underline;text-decoration-color:var(--bronze);text-underline-offset:4px}
+.article-copy li{margin-bottom:12px}.article-copy hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+.article-copy ul{overflow-wrap:anywhere}
+</style></head>
+<body><header>
+      <div class="container nav">
+       <a class="brand" href="../index.html#top" aria-label="Pangolin Advisors home">
+
+  <img
+
+    src="../assets/pangolin-logo-128.png"
+
+    alt="Pangolin Advisors"
+
+    class="logo"
+
+  />
+
+  <span>Pangolin Advisors</span>
+
+</a>
+        <nav aria-label="Primary navigation">
+          <ul>
+            <li><a href="../index.html#services">Services</a></li>
+            <li><a href="../index.html#why">Why Pangolin</a></li>
+            <li><a href="../index.html#about">About</a></li>
+            <li><a href="../index.html#insights">Insights</a></li>
+            <li>
+              <a class="btn btn-light" href="mailto:hello@pangolinadvisors.com"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header><main id="top"><article class="container article-wrap"><a class="back-link" href="../index.html#insights">← Back to Insights</a><div class="kicker" style="margin-top:28px">Insight • AI assurance</div><h1>Are We Deploying AI into Critical Infrastructure Faster Than We Can Secure It?</h1><div class="article-copy"><p><em>Two announcements, just 24 hours apart, raise an uncomfortable question for business leaders.</em></p>
+<p><strong>Matthew Apps | Founder and Principal, Pangolin Advisors | 3 November 2026</strong></p>
+<p>On 2 November, Abu Dhabi National Oil Company (ADNOC), one of the world's largest energy producers, announced a partnership with OpenAI and G42 to introduce interconnected AI agents across its operations.</p>
+<p>The ambition is to coordinate AI-assisted decisions spanning production, refining, logistics and commercial activities.</p>
+<p>A day later, Britain's National Cyber Security Centre (NCSC) warned of the growing threat of AI-enabled cyberattacks against critical national infrastructure.</p>
+<p><strong>The juxtaposition is striking.</strong></p>
+<p>On one hand, we're being warned that AI is making cyber threats faster, more scalable and harder to contain.</p>
+<p>On the other, we're accelerating the introduction of AI into the industries and infrastructure on which our economies depend.</p>
+<p>Both developments make sense. AI offers substantial opportunities to improve operational efficiency, decision-making and resilience. It can also strengthen cybersecurity.</p>
+<p>But together they raise an important question.</p>
+<p><strong>If your organisation is deploying AI into consequential decisions, what evidence do you have that its controls will prevent an unacceptable outcome, particularly when multiple systems interact?</strong></p>
+<h2>The risk isn't necessarily where you think it is</h2>
+<p>Consider what happens when AI agents begin coordinating decisions across a business.</p>
+<p>A production agent recommends increasing output. A logistics agent reallocates capacity. A commercial agent recommends commitments based on the revised forecast.</p>
+<p>Each recommendation may be reasonable. Each agent may operate within its permissions.</p>
+<p>Yet the combined outcome could expose the business to risks that none of the individual agents was responsible for managing.</p>
+<p>This is not a claim about ADNOC's implementation. The company has stated that human experts will retain oversight of consequential decisions.</p>
+<p>It illustrates a wider problem.</p>
+<p><strong>Controlling what each AI agent can do is not necessarily the same as controlling what they can cause together.</strong></p>
+<p>Now consider the NCSC's warning.</p>
+<p>As cyberattacks become faster and more scalable, organisations may have less time to detect and contain an intrusion.</p>
+<p>Meanwhile, increasingly interconnected AI systems may introduce dependencies and decision-making processes that are harder to understand and oversee.</p>
+<p>These are different risks, but they share an important characteristic: controls are only effective if they can prevent unacceptable consequences.</p>
+<p>Having monitoring, escalation procedures and human oversight is not enough if intervention comes too late.</p>
+<h2>Three questions every board should ask</h2>
+<p>Before approving consequential AI deployments, boards should be asking:</p>
+<ol start="1"><li><strong>What decisions are we allowing AI to influence, recommend or make?</strong></li>
+<li><strong>Can individually authorised AI actions combine to create a business outcome we would never approve?</strong></li>
+<li><strong>If something starts going wrong, can we detect it and intervene before the damage is done?</strong></li></ol>
+<p>These questions go beyond whether an organisation has an AI policy, governance framework or appropriate technical controls.</p>
+<p>They ask whether those controls have been tested against the consequences that actually matter.</p>
+<p>This is the focus of the autonomous AI control research I have been developing at Pangolin Advisors.</p>
+<p>The work examines how organisations can establish acceptable boundaries for autonomous systems, assess the consequences of interacting agents and demonstrate that safeguards can intervene while intervention is still effective.</p>
+<p>The principles are grounded in established systems engineering, risk management and control disciplines. The challenge is applying them rigorously to increasingly autonomous, interconnected AI.</p>
+<h2>A question for the next board meeting</h2>
+<p>The ADNOC partnership illustrates how quickly AI is moving into consequential business decisions. The NCSC warning reminds us that the environment in which those systems operate is becoming more challenging.</p>
+<p>Neither development proves that AI adoption is outpacing security.</p>
+<p>But together they raise a question every board introducing consequential AI should be able to answer:</p>
+<p><strong>What evidence do we have that our AI controls will prevent an unacceptable business outcome, particularly when multiple systems interact or something goes wrong?</strong></p>
+<p>If the answer is a governance framework, a list of permissions or an assurance from the technology provider, that may be a starting point. It is not necessarily evidence that the controls will work.</p>
+<p>Independent assurance should examine the actual decision processes, their combined consequences and whether intervention remains effective.</p>
+<p>That is the problem Pangolin Advisors is investigating through its research into autonomous AI control.</p>
+<hr>
+<h3>About Pangolin Advisors</h3>
+<p>Pangolin Advisors provides independent advice on cybersecurity, AI governance and operational resilience, with a particular focus on demonstrating the effectiveness of controls over consequential technologies.</p>
+<p>Our research into autonomous AI control is developed further in <a href="../assets/insights/Controlling_Autonomous_AI_v1_DOI.pdf"><em>Controlling Autonomous AI</em></a>.</p>
+<h3>Sources</h3>
+<ul><li><a href="https://www.adnoc.ae/media-center/news/2026/11/ADNOC-Signs-Landmark-Partnership-Agreement-with-OpenAI">ADNOC — Partnership with OpenAI and G42, 2 November 2026</a></li><li><a href="https://www.ncsc.gov.uk/collection/annual-review-2026">NCSC — Annual Review 2026</a></li><li><a href="https://www.ncsc.gov.uk/report/artificial-intelligence-and-cyber-intrusion">NCSC — Artificial Intelligence and Cyber Intrusion</a></li></ul></div><p style="margin-top:36px"><a class="btn btn-primary" href="mailto:hello@pangolinadvisors.com">Contact Pangolin Advisors</a></p></article></main><footer>
+      <div class="container footer-inner">
+        <div class="brand" style="color: #fff">
+  <img
+    src="../assets/pangolin-logo-128.png"
+    alt="Pangolin Advisors"
+    class="logo"
+  />
+  <span>Pangolin Advisors</span>
+</div>
+        <small
+          >© <span id="year"></span> Pangolin Advisors. Independent technology risk and assurance advisory.</small
+        >
+      </div>
+    </footer><script>document.getElementById('year').textContent = new Date().getFullYear();</script></body></html>
